@@ -30,8 +30,8 @@
     <meta name="theme-color" content="#003B95" />
 
     <!-- Ícono oficial para pantalla de inicio de iPhone y pestaña del navegador-->
-    <link rel="apple-touch-icon" href="logo_cf.png" />
-    <link rel="icon" type="image/png" href="logo_cf.png" />
+    <link rel="apple-touch-icon" href="icon_app.png" />
+    <link rel="icon" type="image/png" href="icon_app.png" />
 
     <title>CuotaFácil • Calculadora de Cuotas</title>
     <link rel="manifest" href="manifest.json" />
@@ -152,8 +152,33 @@
   </head>
   <body>
     <!-- Splash Screen instantáneo mientras carga Flutter Web -->
-    <div id="Splash-web">
-      <img src="logo_cf.png" width="115" height="115" alt="CuotaFácil" />
+    <div
+      id="Splash-web"
+      style="
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #003b95;
+        z-index: 10000;
+        transition: opacity 0.3s ease;
+      "
+    >
+      <img
+        src="logo_cf.png"
+        width="115"
+        height="115"
+        alt="CuotaFácil"
+        style="
+          position: fixed;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          width: 115px;
+          height: 115px;
+          object-fit: contain;
+          margin: 0;
+        "
+      />
     </div>
 
     <!-- Botón píldora flotante -->
