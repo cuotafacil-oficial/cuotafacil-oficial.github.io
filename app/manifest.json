@@ -1,37 +1,37 @@
 {
-    "_titulo": "MANIFIESTO DE APLICACIÓN WEB PROGRESIVA (PWA) - CUOTAFÁCIL",
-    "_version": "1.2.0",
-    "name": "CuotaFácil",
-    "short_name": "CuotaFácil",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#003B95",
-    "theme_color": "#003B95",
-    "description": "Calculadora Financiera Universal para Créditos en Venezuela.",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
-    "icons": [
-        {
-            "src": "logo_cf.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "logo_cf.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        },
-        {
-            "src": "logo_cf.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "maskable"
-        },
-        {
-            "src": "logo_cf.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "maskable"
-        }
-    ]
+  "_titulo": "MANIFIESTO DE APLICACIÓN WEB PROGRESIVA (PWA) - CUOTAFÁCIL",
+  "_version": "1.2.0",
+  "name": "CuotaFácil",
+  "short_name": "CuotaFácil",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#003B95",
+  "theme_color": "#003B95",
+  "description": "Calculadora Financiera Universal para Créditos en Venezuela.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "logo_cf.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo_cf.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo_cf.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "logo_cf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

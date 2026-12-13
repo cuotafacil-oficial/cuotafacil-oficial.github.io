@@ -1,232 +1,263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <!--
+  <head>
+    <!--
     ===============================================================================================
     PLANTULLA WEB PRINCIPAL Y PWA PARA IOS / SAFARI - version 1.2.1
     ===============================================================================================
   -->
-  <base href="/app/">
+    <base href="/app/" />
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Calculadora Financiera Universal para Créditos en Venezuela. Simula tus cuotas al instante y sin conexión.">
+    <meta charset="UTF-8" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="Calculadora Financiera Universal para Créditos en Venezuela. Simula tus cuotas al instante y sin conexión."
+    />
 
-  <!-- Etiquetas e íconos nativos para iOS (iPhone / iPad) -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CuotaFácil">
-  <meta name="theme-color" content="#003B95">
+    <!-- Etiquetas e íconos nativos para iOS (iPhone / iPad) -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="CuotaFácil" />
+    <meta name="theme-color" content="#003B95" />
 
-  <!-- Ícono oficial para pantalla de inicio de iPhone y pestaña del navegador-->
-  <link rel="apple-touch-icon" href="logo_cf.png">
-  <link rel="icon" type="image/png" href="logo_cf.png"/>
+    <!-- Ícono oficial para pantalla de inicio de iPhone y pestaña del navegador-->
+    <link rel="apple-touch-icon" href="logo_cf.png" />
+    <link rel="icon" type="image/png" href="logo_cf.png" />
 
-  <title>CuotaFácil • Calculadora de Cuotas</title>
-  <link rel="manifest" href="manifest.json">
+    <title>CuotaFácil • Calculadora de Cuotas</title>
+    <link rel="manifest" href="manifest.json" />
 
-  <style>
-    html, body {
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      background-color: #003B95 !important;
-      overflow: hidden;
-    }
-    #splash-web {
-      position: fixed !important;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw !important;
-      height: 100vh !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background-color: #003B95 !important;
-      z-index: 9999;
-      transition: opacity 0.35s ease;
-    }
-    #splash-web img {
-      width: 115px !important;
-      height: 115px !important;
-      max-width: 115px !important;
-      max-height: 115px !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-  </style>
-</head>
-<body>
-  <!-- Splash Screen instantáneo mientras carga Flutter Web -->
-  <div id="Splash-web">
-    <img src="logo_cf.png" width="115" height="115" alt="CuotaFácil">
-  </div>
-
-  <script>
-    window.addEventListener('flutter-first-frame', function () {
-      const splash = document.getElementById('splash-web');
-      if (splash) {
-        splash.style.opacity = '0';
-        setTimeout(() => splash.remove(), 350);
+    <style>
+      * {
+        box-sizing: border-box;
       }
-    });
-  </script>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #003b95;
+        overflow: hidden;
+      }
 
-  <!-- Botón flotante de instalación PWA (Android nativo + guía visual iOS) -->
-  <style>
-    #btn-instalar-pwa {
-      position: fixed;
-      bottom: 20px;
-      right: 18px;
-      z-index: 9998;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background-color: #ffffff;
-      color: #0F172A;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 50px;
-      padding: 11px 18px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    #btn-instalar-pwa:active {
-      transform: scale(0.96);
-    }
-    #btn-instalar-pwa svg {
-      width: 19px;
-      height: 19px;
-      stroke: #003B95;
-    }
+      /* Splash screen centrado perfecto */
+      #splash-web {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #003b95;
+        z-index: 10000;
+        transition: opacity 0.35s ease;
+      }
+      #splash-web img {
+        width: 115px;
+        height: 115px;
+        object-fit: contain;
+        display: block;
+      }
 
-    /* Modal guía para Safari en iPhone y iPad */
-    #modal-guia-ios {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      background: rgba(2, 6, 23, 0.68);
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .tarjeta-ios {
-      width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      color: #0F172A;
-      border-radius: 26px;
-      border: 2px solid #003B95;
-      padding: 22px 20px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-      margin-bottom: 10px;
-    }
-    .tarjeta-ios h4 {
-      margin: 0 0 10px 0;
-      font-size: 18px;
-      color: #003B95;
-    }
-    .tarjeta-ios p {
-      margin: 0 0 14px 0;
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: #334155;
-    }
-    .btn-cerrar-ios {
-      width: 100%;
-      background: #003B95;
-      color: #ffffff;
-      border: none;
-      border-radius: 25px;
-      padding: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
+      /* Botón flotante de instalación*/
+      #btn-instalar-pwa {
+        position: fixed;
+        top: 66px;
+        right: 14px;
+        z-index: 9000;
+        display: none;
+        align-items: center;
+        gap: 7px;
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 1.5px solid #003b95;
+        border-radius: 50px;
+        padding: 8px 15px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+        cursor: pointer;
+      }
+      #btn-instalar-pwa:active {
+        transform: scale(0.96);
+      }
+      #btn-instalar-pwa svg {
+        width: 17px;
+        height: 17px;
+        stroke: #003b95;
+      }
 
-  <!-- Botón píldora flotante -->
-  <button id="btn-instalar-pwa" type="button" aria-label="Instalar App">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-      <polyline points="7 10 12 15 17 10"/>
-      <line x1="12" y1="15" x2="12" y2="3"/>
-    </svg>
-    <span>Instalar App</span>
-  </button>
-
-  <!-- Tarjeta de instrucciones para iPhone / iPad -->
-  <div id="modal-guia-ios">
-    <div class="tarjeta-ios">
-      <h4>Instalar CuotaFácil en iPhone</h4>
-      <p>
-        1. Toca el ícono <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba) en la barra de Safari.<br><br>
-        2. Desliza hacia abajo y selecciona <strong>«Agregar a pantalla de inicio»</strong>.
-      </p>
-      <button id="btn-cerrar-guia-ios" class="btn-cerrar-ios" type="button">ENTENDIDO</button>
+      /* Modal guía para Safari en iPhone y iPad */
+      #modal-guia-ios {
+        position: fixed;
+        inset: 0;
+        z-index: 10001;
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.68);
+        padding: 16px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .tarjeta-ios {
+        width: 100%;
+        max-width: 390px;
+        background: #ffffff;
+        color: #0f172a;
+        border-radius: 26px;
+        border: 2px solid #003b95;
+        padding: 22px 20px;
+        text-align: center;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        margin-bottom: 10px;
+      }
+      .tarjeta-ios h4 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        color: #003b95;
+      }
+      .tarjeta-ios p {
+        margin: 0 0 14px 0;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: #334155;
+      }
+      .btn-cerrar-ios {
+        width: 100%;
+        background: #003b95;
+        color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        padding: 12px;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash Screen instantáneo mientras carga Flutter Web -->
+    <div id="Splash-web">
+      <img src="logo_cf.png" width="115" height="115" alt="CuotaFácil" />
     </div>
-  </div>
 
-  <script>
-    (function () {
-      const btnInstalar = document.getElementById('btn-instalar-pwa');
-      const modalIos = document.getElementById('modal-guia-ios');
-      const btnCerrarIos = document.getElementById('btn-cerrar-guia-ios');
-      let eventoInstalacionNativa = null;
+    <!-- Botón píldora flotante -->
+    <button id="btn-instalar-pwa" type="button" aria-label="Instalar App">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      <span>Instalar App</span>
+    </button>
 
-      // Detecta si la app ya está instalada y abierta en modo independiente (standalone)
-      const yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (yaInstalada) return;
+    <!-- Tarjeta de instrucciones para iPhone / iPad -->
+    <div id="modal-guia-ios">
+      <div class="tarjeta-ios">
+        <h4>Instalar CuotaFácil en iPhone</h4>
+        <p>
+          1. Toca el ícono <strong>Compartir</strong> (el cuadrado con la flecha
+          hacia arriba) en la barra de Safari.<br /><br />
+          2. Desliza hacia abajo y selecciona
+          <strong>«Agregar a pantalla de inicio»</strong>.
+        </p>
+        <button id="btn-cerrar-guia-ios" class="btn-cerrar-ios" type="button">
+          ENTENDIDO
+        </button>
+      </div>
+    </div>
 
-      // Detecta si el usuario está en iPhone o iPad
-      const esIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    <script>
+      (function () {
+        const splash = document.getElementById("splash-web");
+        const btnInstalar = document.getElementById("btn-instalar-pwa");
+        const modalIos = document.getElementById("modal-guia-ios");
+        const btnCerrarIos = document.getElementById("btn-cerrar-guia-ios");
 
-      // 1. Flujo automático para Android / Chrome / Edge
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        eventoInstalacionNativa = e;
-        btnInstalar.style.display = 'flex';
-      });
+        let eventoInstalacionNativa = null;
+        let splashTerminado = false;
+        let debeMostrarBoton = false;
 
-      // 2. Flujo visual para iPhone / iPad (Safari)
-      if (esIos) {
-        btnInstalar.style.display = 'flex';
-      }
+        //  1.  Detecta si la app ya está instalada y abierta en modo independiente (standalone).
+        const yaInstalada =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
 
-      btnInstalar.addEventListener('click', async () => {
-        if (eventoInstalacionNativa) {
-          eventoInstalacionNativa.prompt();
-          const resultado = await eventoInstalacionNativa.userChoice;
-          if (resultado.outcome === 'accepted') {
-            btnInstalar.style.display = 'none';
-          }
-          eventoInstalacionNativa = null;
-        } else if (esIos) {
-          modalIos.style.display = 'flex';
+        //  2.  Detecta si el usuario está en iPhone o iPad.
+        const esIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+        if (!yaInstalada && esIos) {
+          debeMostrarBoton = true;
         }
-      });
 
-      btnCerrarIos.addEventListener('click', () => {
-        modalIos.style.display = 'none';
-      });
+        //  3.  Flujo automático para Android / Chrome / Edge.
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          if (!yaInstalada) {
+            eventoInstalacionNativa = e;
+            debeMostrarBoton = true;
+            if (splashTerminado) btnInstalar.style.display = "flex";
+          }
+        });
 
-      window.addEventListener('appinstalled', () => {
-        btnInstalar.style.display = 'none';
-      });
-    })();
-  </script>
+        //  4.  Solo muestra el botón flotante DESPUÉS de que termina el Splash Screen.
+        window.addEventListener("flutter-first-frame", function () {
+          if (splash) {
+            splash.style.opacity = "0";
+            setTimeout(() => {
+              splash.remove();
+              splashTerminado = true;
+              if (debeMostrarBoton) {
+                btnInstalar.style.display = "flex";
+              }
+            }, 300);
+          }
+        });
 
-  <script src="flutter_bootstrap.js" async></script>
-</body>
+        btnInstalar.addEventListener("click", async () => {
+          if (eventoInstalacionNativa) {
+            eventoInstalacionNativa.prompt();
+            const resultado = await eventoInstalacionNativa.userChoice;
+            if (resultado.outcome === "accepted") {
+              btnInstalar.style.display = "none";
+            }
+            eventoInstalacionNativa = null;
+          } else if (esIos) {
+            modalIos.style.display = "flex";
+          }
+        });
+
+        btnCerrarIos.addEventListener("click", () => {
+          modalIos.style.display = "none";
+        });
+
+        window.addEventListener("appinstalled", () => {
+          btnInstalar.style.display = "none";
+        });
+      })();
+    </script>
+
+    <script src="flutter_bootstrap.js" async></script>
+  </body>
 </html>
