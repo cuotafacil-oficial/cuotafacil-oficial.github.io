@@ -156,9 +156,10 @@
       id="Splash-web"
       style="
         position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
         background-color: #003b95;
         z-index: 10000;
         transition: opacity 0.3s ease;
@@ -170,13 +171,16 @@
         height="115"
         alt="CuotaFácil"
         style="
-          position: fixed;
-          top: 50%;
-          transform: translate(-50%, -50%);
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          margin: auto;
           width: 115px;
           height: 115px;
           object-fit: contain;
-          margin: 0;
+          display: block;
         "
       />
     </div>
@@ -212,7 +216,6 @@
         </button>
       </div>
     </div>
-
     <script>
       (function () {
         const splash = document.getElementById("splash-web");
@@ -246,19 +249,37 @@
           }
         });
 
-        //  4.  Solo muestra el botón flotante DESPUÉS de que termina el Splash Screen.
-        window.addEventListener("flutter-first-frame", function () {
+        // 4. Solo muestra el botón flotante DESPUÉS de que termina el Splash Screen.
+        function cerrarSplash() {
+          if (splashTerminado) return;
+          splashTerminado = true;
           if (splash) {
             splash.style.opacity = "0";
             setTimeout(() => {
-              splash.remove();
-              splashTerminado = true;
-              if (debeMostrarBoton) {
-                btnInstalar.style.display = "flex";
-              }
+              if (splash.parentNode) splash.remove();
+              if (debeMostrarBoton) btnInstalar.style.display = "flex";
             }, 300);
           }
+        }
+
+        //  5.  Escucha el evento oficial de Flutter.
+        window.addEventListener("flutter-first-frame", cerrarSplash);
+
+        //  6.  Detector visual en tiempo real:
+        //  Apenas Flutter inserte su vista en pantalla, cierra el splash.
+        const observador = new MutationObserver(() => {
+          if (
+            document.querySelector("flutter-view") ||
+            document.querySelector("flt-glass-pane")
+          ) {
+            observador.disconnect();
+            setTimeout(cerrarSplash, 250);
+          }
         });
+        observador.observe(document.body, { childList: true, subtree: true });
+
+        // 7. Seguro para que jamás se quede congelado
+        setTimeout(cerrarSplash, 4500);
 
         btnInstalar.addEventListener("click", async () => {
           if (eventoInstalacionNativa) {
