@@ -162,8 +162,29 @@
   </head>
   <body>
     <!-- Splash Screen instantáneo mientras carga Flutter Web -->
-    <div id="Splash-web">
-      <img src="logo_cf.png" width="115" height="115" alt="CuotaFácil" />
+    <div
+      id="Splash-web"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #003b95;
+        z-index: 10000;
+        animation: ocultarSplashAuto 2.4s ease forwards;
+      "
+    >
+      <img
+        src="logo_cf.png"
+        width="115"
+        height="115"
+        alt="CuotaFácil"
+        style="width: 115px; height: 115px; object-fit: contain; margin: 0"
+      />
     </div>
 
     <!-- Botón píldora flotante -->
